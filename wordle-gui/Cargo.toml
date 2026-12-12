@@ -1,0 +1,8 @@
+[package]
+name = "wordle-gui"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+wordle = { path = "../wordle" }
+macroquad = "0.4"

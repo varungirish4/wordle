@@ -1,0 +1,3 @@
+[workspace]
+members = ["trie", "trie-cli", "wordle", "wordle-cli", "wordle-gui"]
+resolver = "2"

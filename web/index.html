@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Wordle</title>
+    <style>
+        /* makes the page dark and removes all spaces around the game */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: #121214;
+            overflow: hidden;
+            /* stops the phone from scrolling or zooming when you tap the game */
+            touch-action: none;
+        }
+        /* the canvas is where the game is drawn.
+           The game is 500 wide and 720 tall (ratio 0.6944), so we make the canvas as big as
+           possible while keeping that ratio, and put it in the middle of the page. */
+        canvas {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: min(100vw, 69.44vh);
+            height: min(144vw, 100vh);
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- the game is drawn on this canvas -->
+    <canvas id="glcanvas" tabindex="1"></canvas>
+    <!-- macroquad's loader: it starts the .wasm file and connects it to the canvas and keyboard -->
+    <script src="mq_js_bundle.js"></script>
+    <!-- loads our compiled game (wordle-gui.wasm sits next to this page) -->
+    <script>load("wordle-gui.wasm");</script>
+</body>
+</html>
